@@ -14,9 +14,10 @@ function AddNewNoteBtn() {
         player.pauseVideo();
       }}
       disabled={create || edit}
+      variant="primary"
     >
-      <LuPlusCircle className="text-xl" />
-      <span className="text-xs font-semibold text-gray-800  sm:inline lg:text-sm  hidden">
+      <LuPlusCircle className="text-lg" />
+      <span className="text-sm font-semibold">
         Add New Note
       </span>
     </Button>

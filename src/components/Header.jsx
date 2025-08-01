@@ -16,25 +16,32 @@ function Header() {
   };
 
   return (
-    <header className="sm:flex items-center justify-between mx-24 my-8 p-2">
-      <h1 className="text-lg font-semibold md:text-3xl sm:text-xl">
-        YouTube with Notes
-      </h1>
-      <form
-        className="w-full flex justify-between items-center sm:w-1/3"
-        onSubmit={handleSubmit}
-      >
-        <input
-          type="text"
-          className="w-full outline-none border-b-2 px-2 py-0.5"
-          placeholder="Enter Video ID"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-        />
-        <button className=" text-3xl">
-          <IoIosSearch />
-        </button>
-      </form>
+    <header className="flex justify-center pt-6 pb-4 px-6">
+      <div className="bg-white text-black backdrop-blur-xl rounded-full border border-blue-300/30 shadow-2xl px-6 py-3 max-w-6xl w-full">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl md:text-2xl font-bold text-blue-500 drop-shadow-lg">
+              YouTube Notes
+            </h1>
+          </div>
+          
+          <form
+            className="flex items-center gap-2 bg-black/10 backdrop-blur-sm rounded-full px-4 py-2 min-w-[280px] border border-white/20 focus-within:border-white/40 focus-within:bg-black/15 transition-all duration-300"
+            onSubmit={handleSubmit}
+          >
+            <input
+              type="text"
+              className="flex-1 bg-transparent outline-none placeholder-black/70 text-black"
+              placeholder="Enter YouTube Video ID..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+            <button className="text-black/80 hover:text-white p-1 rounded-full hover:bg-white/10 transition-all duration-200">
+              <IoIosSearch className="text-xl" />
+            </button>
+          </form>
+        </div>
+      </div>
     </header>
   );
 }

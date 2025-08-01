@@ -5,10 +5,10 @@ function CreateEditBtns() {
   const { create, edit, cancelHandler, createHandler, editHandler } =
     useNotes();
   return (
-    <div className="flex gap-1">
-      <Button onClick={cancelHandler}>Cancel</Button>
-      {create && <Button onClick={createHandler}>Create Note</Button>}
-      {edit !== null && <Button onClick={editHandler}>Save Note</Button>}
+    <div className="flex gap-3">
+      <Button onClick={cancelHandler} variant="secondary">Cancel</Button>
+      {create && <Button onClick={createHandler} variant="primary">Create Note</Button>}
+      {edit !== null && <Button onClick={editHandler} variant="primary">Save Note</Button>}
     </div>
   );
 }

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  ytnoteapp-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: youtube-notes-app-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_HOST=0.0.0.0
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  app-network:
+    driver: bridge

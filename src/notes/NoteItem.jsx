@@ -12,11 +12,14 @@ function NoteItem({ note }) {
   const { edit, inputText, setInputText } = useNotes();
 
   return (
-    <div className="py-4">
-      <p className="text-sm  font-medium">
-        {formattedDate(!note?.id ? Date.now() : note.date)}
-      </p>
-      <Timestamp note={note} />
+    <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-6 mb-4 border border-gray-200/50 hover:shadow-lg transition-all duration-200">
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-sm font-medium text-gray-500">
+          📅 {formattedDate(!note?.id ? Date.now() : note.date)}
+        </p>
+        <Timestamp note={note} />
+      </div>
+      
       <Textarea
         value={!note?.id || edit === note?.id ? inputText : note.content}
         onChange={(e) => {
@@ -26,9 +29,10 @@ function NoteItem({ note }) {
         }}
         onFocus={() => player.pauseVideo()}
         disabled={!(!note?.id || edit === note?.id)}
-        placeholder="Enter your note ..."
+        placeholder="Write your note here... ✍️"
       />
-      <div className="flex items-center justify-end">
+      
+      <div className="flex items-center justify-end mt-4">
         {!note?.id || edit === note?.id ? (
           <CreateEditBtns />
         ) : (
